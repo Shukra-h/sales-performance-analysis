@@ -1,10 +1,12 @@
 # Sales Performance & Business Intelligence Analytics
 
-An end-to-end sales analytics project demonstrating data cleaning, spreadsheet analysis, DAX modelling, and interactive business intelligence reporting using Microsoft Excel, Google Sheets, and Power BI.
-
 ## Project Overview
 
-The objective was to transform a raw sales dataset into actionable business insights by answering five stakeholder questions covering overall sales performance, channel contribution, product performance, pending orders, and refund behaviour.
+This project analyses a sample sales dataset containing 90 records from January to March 2026.
+
+The objective was to transform raw sales data into meaningful business insights using Microsoft Excel, Google Sheets, Power Query, and Power BI.
+
+The analysis addresses five business questions covering overall sales performance, sales channels, product performance, pending orders, and refunds.
 
 ## Tools & Technologies
 
@@ -14,61 +16,109 @@ The objective was to transform a raw sales dataset into actionable business insi
 - Power BI
 - DAX
 
-## Project Workflow
+## Dashboard Preview
 
-### 1. Data Cleaning & Preparation
-- Inspected and cleaned the raw sales dataset.
-- Prepared calculated columns and enriched records using lookup functions.
-- Applied spreadsheet formulas including XLOOKUP, UNIQUE, SUMIFS, COUNTIFS, and ARRAYFORMULA.
-- Standardised data types and date formats.
+### Business Overview
 
-### 2. Excel Analysis
-- Analysed paid and pending order values.
-- Evaluated sales performance by month and channel.
-- Compared product performance by paid units and order value.
-- Calculated channel-level snapshot refund rates.
-- Used PivotTables and formulas to validate results.
+![Business Overview Dashboard](screenshots/business-overview.png)
 
-### 3. Power BI Development
-- Imported and transformed the cleaned dataset using Power Query.
-- Developed DAX measures for business KPIs.
-- Built a two-page interactive dashboard.
-- Implemented synchronised Month and Channel slicers.
-- Created KPI cards, trend charts, product comparisons, and operational summaries.
+### Product & Operations
+
+![Product and Operations Dashboard](screenshots/product-operations.png)
 
 ## Key Findings
 
-- Total Paid Order Value: ₦1,610,000.
-- Paid Orders: 55.
-- Average Paid Order Value: ₦29,272.73.
-- Website contributed 35.81% of Paid Order Value.
-- Pending Order Value: ₦346,500.
-- Mouse led paid units with 33 units.
-- Headset generated the highest product Paid Order Value at ₦472,000.
+| Metric | Result |
+|---|---:|
+| Total Paid Order Value | ₦1,610,000 |
+| Paid Orders | 55 |
+| Average Paid Order Value | ₦29,272.73 |
+| Pending Order Value | ₦346,500 |
+| Overall Snapshot Refund Rate | 19.12% |
+
+### Additional Insights
+
+- Website contributed the largest share of Paid Order Value at 35.81%.
+- Mouse (P002) recorded the highest paid sales volume with 33 units.
+- Headset (P003) generated the highest Paid Order Value at ₦472,000.
+- Marketplace accounted for the largest pending order value at ₦195,000.
 - WhatsApp recorded the highest snapshot refund rate at 25%.
-
-## Dashboard Preview
-
-See the screenshots in the `screenshots/` directory.
 
 ## Business Questions
 
+The project investigates five stakeholder questions:
+
 1. What is the total and monthly Paid Order Value?
-2. Which channel contributes the most Paid Order Value?
-3. Which products lead by paid units and order value?
-4. How much order value remains Pending, and where is it concentrated?
+2. Which sales channel contributes the most Paid Order Value?
+3. Which products lead in paid units and sales value?
+4. How much order value remains pending, and where is it concentrated?
 5. Which channel has the highest snapshot refund rate?
 
-## Definitions
+See [Business Questions](documentation/business-questions.md).
 
-- Order Value = Quantity × Unit Price − Order Discount.
-- Paid Order Value includes Paid orders only.
-- Pending Order Value includes Pending orders only.
-- Average Paid Order Value = Paid Order Value ÷ Paid Orders.
-- Snapshot Refund Rate = Refunded Orders ÷ (Paid Orders + Refunded Orders).
+## Project Structure
 
-Pending and Failed orders are excluded from the refund-rate denominator.
+```text
+sales-performance-analysis/
+│
+├── README.md
+├── data/
+│   ├── raw/
+│   │   └── sample_sales_data.csv
+│   └── cleaned/
+│       └── clean_orders.csv
+│
+├── excel-analysis/
+│   └── sales_analysis.xlsx
+│
+├── power-bi/
+│   └── sales_dashboard.pbix
+│
+├── screenshots/
+│   ├── business-overview.png
+│   └── product-operations.png
+│
+└── documentation/
+    ├── business-questions.md
+    ├── data-dictionary.md
+    └── key-findings.md
+```
 
-## Disclaimer
+## Project Documentation
 
-This project uses a sample sales dataset for educational and portfolio demonstration purposes. The reported findings are descriptive and should not be interpreted as conclusions about a real business.
+- [Business Questions](documentation/business-questions.md)
+- [Data Dictionary](documentation/data-dictionary.md)
+- [Key Findings](documentation/key-findings.md)
+
+## Methodology
+
+The project followed these stages:
+
+1. **Data Preparation:** Inspected, cleaned, and standardised the original sales dataset using spreadsheet tools.
+2. **Data Analysis:** Used spreadsheet functions, formulas, and PivotTables to investigate the business questions.
+3. **Data Transformation:** Used Power Query to prepare the data for Power BI.
+4. **Data Modelling:** Created DAX measures for Paid Order Value, Paid Orders, Average Paid Order Value, Pending Order Value, Paid Units, Channel Contribution, and Snapshot Refund Rate.
+5. **Visualisation:** Developed a two-page interactive Power BI dashboard with KPI cards, charts, tables, and synchronised slicers.
+6. **Validation:** Compared Power BI results against spreadsheet calculations.
+
+## Metric Definitions
+
+- **Paid Order Value:** Sum of order values for Paid orders only.
+- **Average Paid Order Value:** Paid Order Value divided by the number of Paid Orders.
+- **Pending Order Value:** Sum of order values for Pending orders only.
+- **Paid Units:** Total quantity from Paid orders only.
+- **Channel Contribution:** Channel Paid Order Value divided by total Paid Order Value.
+- **Snapshot Refund Rate:** Refunded Orders divided by the sum of Paid Orders and Refunded Orders.
+
+## Limitations
+
+This is a sample analytics project. The dataset is relatively small, and the refund analysis should be interpreted cautiously. The findings are illustrative and should not be treated as audited financial results or definitive evidence of business performance.
+
+## Author
+
+**Shukrah Abdulraheem**
+
+Data Analysis | Business Intelligence | Data Visualisation
+
+- [GitHub Profile](https://github.com/Shukra-h)
+- [Portfolio](https://my-portfolio-shukrahs-projects.vercel.app/)
